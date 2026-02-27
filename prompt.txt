@@ -1,0 +1,4 @@
+The FIFO connects two independent clock domains (wr_clk and rd_clk).
+Parameterizable width and depth (power of two).
+All logic must be synthesizable.
+Implement a clean, correct, and CDC-safe async FIFO.
