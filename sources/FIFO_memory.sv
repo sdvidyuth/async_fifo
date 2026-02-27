@@ -11,5 +11,21 @@ module FIFO_memory #(parameter data_size = 8, parameter address_size = 4)
     output reg [data_size-1:0]    read_data
 );
 
-   //internal logic
+    localparam FIFO_depth = 1<<address_size;
+
+    reg [data_size-1:0] mem [0:FIFO_depth-1];
+
+    // WRITE (synchronous)
+    always @(posedge write_clk)
+    begin
+        if (write_clk_en && !write_full)
+            mem[write_address] = write_data;
+    end
+
+    // READ (synchronous — THIS FIXES RANDOM TEST)
+   // always @(posedge read_clk)
+    //begin
+      assign  read_data = mem[read_address];
+    //end
+
 endmodule

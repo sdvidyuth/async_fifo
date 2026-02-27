@@ -20,5 +20,27 @@ module read_pointer_empty #(parameter address_size = 4)
     assign read_binary_next = read_binary + read_enable;
 
     wire [address_size:0] read_gray_next;
-   //internal logic
+    assign read_gray_next = (read_binary_next >> 1) ^ read_binary_next;
+
+    //---------------------------------------------------------
+    // Sequential logic
+    //---------------------------------------------------------
+    always @(posedge read_clk or negedge read_reset_n) begin
+        if (!read_reset_n) begin
+            read_binary  <= 0;
+            read_pointer <= 0;
+            read_empty   <= 1'b1;
+        end
+        else begin
+            read_binary  <= read_binary_next;
+            read_pointer <= read_gray_next;
+            read_empty   <= (read_gray_next == read_to_write_pointer);
+        end
+    end
+
+    //---------------------------------------------------------
+    // Address
+    //---------------------------------------------------------
+    assign read_address = read_binary[address_size-1:0];
+
 endmodule

@@ -15,6 +15,19 @@
 	 wire [address_size-1:0] write_address, read_address;
 	 wire [address_size:0] 	 write_pointer, read_pointer, write_to_read_pointer, read_to_write_pointer;
 	 
+	 // FIFO_memory #(data_size, address_size) fifomem
+	 // (
+		//  .write_clk 			(write_clk),
+		//  .read_clk              (read_clk),
+		//  .write_clk_en 			(write_enable),
+		//  .write_data 			(write_data),
+		//  .write_address 		(write_address), 
+		//  .read_data	 			(read_data), 
+		//  .read_address 			(read_address),
+		//  .write_full 			(write_full)
+	 // );
+
+
 	FIFO_memory #(data_size, address_size) fifomem
 	(
     .write_data    (write_data),
@@ -65,4 +78,4 @@
 		 .read_to_write_pointer (read_to_write_pointer)
 	 );
 
- endmodule 
+ endmodule
